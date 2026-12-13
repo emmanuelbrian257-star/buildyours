@@ -90,6 +90,9 @@ const DefaultPage = () => {
   }, [containerRef]);
 
   
+if (!cardDetails) {
+  return <div>Loading or no card details found...</div>;
+}
 
   return (
     <SmoothScroll>
