@@ -24,6 +24,7 @@ const DefaultPage = () => {
   const finishPage = useRef();
   const [projectDetails, setProjectDetails] = useState();
   const [openDialog, setOpenDialog] = useState(false);
+  const [fetchError, setFetchError] = useState(null);
   const [cardDetails, setCardDetails] = useState(null);
   const [fontsLoaded, setFontsLoaded] = useState(false);
   const fontLoaded = async () => {
@@ -48,6 +49,7 @@ const DefaultPage = () => {
       const response = await client.fetch(fetchCardDetailsQuery);
       setCardDetails(response);
     } catch (error) {
+      setFetchError(error?.message || JSON.stringify(error));
       console.error(error, "Error fetching card details...");
     }
   };
@@ -91,7 +93,7 @@ const DefaultPage = () => {
 
   
 if (!cardDetails) {
-  return <div>Loading or no card details found...</div>;
+  return <div>Status: {fetchError || "No card details returned (null/empty)"}</div>;
 }
 
   return (
