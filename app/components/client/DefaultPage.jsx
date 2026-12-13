@@ -89,7 +89,9 @@ const DefaultPage = () => {
     return () => ctx.revert();
   }, [containerRef]);
 
-  if (!cardDetails) return;
+  if (!cardDetails) {
+  return <div>Loading or no card details found...</div>;
+}
 
   return (
     <SmoothScroll>
